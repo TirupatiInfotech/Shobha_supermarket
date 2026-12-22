@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शोभा सुपर मार्केट | Shobha Super Market</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#15803d',
+                            dark: '#14532d',
+                            light: '#dcfce7',
+                            amber: '#f59e0b',
+                            orange: '#ea580c',
+                            wa: '#25D366',
+                            waDark: '#128C7E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Hide scrollbar on horizontal category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Floating WhatsApp pulse ring */
+        @keyframes wa-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .wa-float-btn {
+            animation: wa-pulse 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24 md:pb-0">
+
+    <!-- Top Announcement Strip -->
+    <div class="bg-brand-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span data-i18n="topBar">✨ ताजा किराणा आणि दैनंदिन गरजेच्या वस्तूंवर खास बचत! • ऑर्डरसाठी खालील WhatsApp बटणावर क्लिक करा ✨</span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-green text-white flex items-center justify-center shadow-md">
+                        <!-- Store/Basket SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-xl font-extrabold text-brand-dark leading-tight" data-i18n="storeName">शोभा सुपर मार्केट</h1>
+                        <p class="text-[11px] font-semibold text-brand-orange tracking-wide" data-i18n="storeSub">किराणा व जनरल स्टोअर</p>
+                    </div>
+                </a>
+
+                <!-- Right Controls: Language Switcher & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- 3-Language Switcher -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-full border border-slate-200 text-xs font-bold" role="group" aria-label="Language Switcher">
+                        <button onclick="setLanguage('mr')" id="lang-btn-mr" class="px-2.5 sm:px-3 py-1.5 rounded-full transition bg-brand-green text-white shadow-sm">मराठी</button>
+                        <button onclick="setLanguage('hi')" id="lang-btn-hi" class="px-2.5 sm:px-3 py-1.5 rounded-full transition text-slate-600 hover:text-brand-dark">हिंदी</button>
+                        <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 sm:px-3 py-1.5 rounded-full transition text-slate-600 hover:text-brand-dark">English</button>
+                    </div>
+
+                    <!-- Desktop Cart Button -->
+                    <button onclick="toggleCart()" class="hidden sm:inline-flex items-center gap-2 bg-brand-light hover:bg-green-200 text-brand-dark font-bold px-4 py-2 rounded-full text-sm border border-green-300 transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        <span data-i18n="listBtn">माझी यादी</span>
+                        <span id="header-cart-count" class="bg-brand-orange text-white text-xs font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-brand-green to-green-700 text-white py-12 sm:py-20">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 text-amber-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5">
+                    <span>⭐</span>
+                    <span data-i18n="heroBadge">विश्वासार्ह किराणा व जनरल स्टोअर • पुणे</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4" data-i18n="heroTitle">
+                    ताजा किराणा आणि दैनंदिन गरजेच्या वस्तू एकाच छताखाली
+                </h2>
+                <p class="text-green-100 text-sm sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto" data-i18n="heroSubtitle">
+                    उत्तम दर्जाचे धान्य, डाळी, तेल, मसाले, दूध व घरगुती वस्तू योग्य दरात उपलब्ध. खालील वस्तू यादीत जोडा आणि एका क्लिकवर WhatsApp वर ऑर्डर पाठवा!
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-amber hover:bg-amber-400 text-slate-900 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span data-i18n="heroShopBtn">वस्तू पहा व यादी बनवा</span>
+                    </a>
+                    <button onclick="openQuickWhatsApp()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-wa hover:bg-[#20bd5a] text-white font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                        <!-- Official WhatsApp Inline SVG -->
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M16.004 2.667c-7.363 0-13.337 5.974-13.337 13.337 0 2.352.615 4.648 1.784 6.672L2.667 29.333l6.824-1.789a13.285 13.285 0 0 0 6.513 1.695h.006c7.362 0 13.336-5.974 13.336-13.336 0-3.563-1.388-6.912-3.908-9.432A13.249 13.249 0 0 0 16.004 2.667zm0 24.331h-.005a11.08 11.08 0 0 1-5.647-1.546l-.405-.24-4.05 1.062 1.081-3.948-.264-.419a11.053 11.053 0 0 1-1.698-5.903c0-6.115 4.974-11.09 11.092-11.09 2.961 0 5.745 1.154 7.838 3.249a11.016 11.016 0 0 1 3.245 7.844c0 6.116-4.975 11.091-11.087 11.091zm6.082-8.308c-.333-.167-1.971-.973-2.277-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.056 1.306-.194.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.854-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.649-.546-.561-.75-.572-.194-.01-.417-.012-.639-.012s-.583.083-.889.417c-.306.333-1.167 1.139-1.167 2.778s1.195 3.222 1.361 3.445c.167.222 2.352 3.591 5.698 5.036.796.344 1.418.549 1.902.703.799.254 1.526.218 2.101.132.641-.096 1.971-.806 2.249-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.638-.389z"/>
+                        </svg>
+                        <span data-i18n="heroWaBtn">WhatsApp वर ऑर्डर करा</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="bg-white border-b border-slate-200 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-xs sm:text-sm font-semibold text-slate-700">
+                <div class="flex items-center justify-center gap-2"><span class="text-lg">✅</span> <span data-i18n="feat1">१००% खात्रीशीर दर्जा</span></div>
+                <div class="flex items-center justify-center gap-2"><span class="text-lg">💰</span> <span data-i18n="feat2">योग्य व पारदर्शक दर</span></div>
+                <div class="flex items-center justify-center gap-2"><span class="text-lg">🕒</span> <span data-i18n="feat3">दररोज स. ७ ते रा. १०</span></div>
+                <div class="flex items-center justify-center gap-2"><span class="text-lg">🚚</span> <span data-i18n="feat4">जवळपास घरपोच सेवा</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog & Category Filter -->
+    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="catalogTitle">आमची उत्पादने व दर</h3>
+                <p class="text-slate-600 text-sm mt-1" data-i18n="catalogSubtitle">वस्तू यादीत जोडण्यासाठी '+ जोडा' वर क्लिक करा.</p>
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+            <!-- Tabs rendered by JS -->
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Product cards rendered by JS -->
+        </div>
+    </main>
+
+    <!-- Store Info & Location Section -->
+    <section id="info" class="bg-slate-900 text-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="text-brand-amber font-bold text-xs uppercase tracking-wider" data-i18n="infoTag">आमचा पत्ता व संपर्क</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-6" data-i18n="infoTitle">शोभा सुपर मार्केटला भेट द्या</h3>
+
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl">📍</span>
+                            <div>
+                                <p class="font-bold text-white" data-i18n="addrLabel">पत्ता</p>
+                                <p class="text-slate-400" data-i18n="addrValue">शोभा सुपर मार्केट, कात्रज, पुणे, महाराष्ट्र ४११०४६ (डेमो पत्ता)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl">⏰</span>
+                            <div>
+                                <p class="font-bold text-white" data-i18n="timeLabel">दुकानाची वेळ</p>
+                                <p class="text-slate-400" data-i18n="timeValue">सोमवार ते रविवार: सकाळी ७:०० ते रात्री १०:००</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl">📞</span>
+                            <div>
+                                <p class="font-bold text-white" data-i18n="phoneLabel">फोन व WhatsApp (तात्पुरता डेमो नंबर)</p>
+                                <a href="tel:+919876543210" class="text-brand-amber hover:underline font-semibold">+91 98765 43210</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Card -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-brand-green/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🗺️
+                    </div>
+                    <h4 class="text-white font-bold text-lg" data-i18n="mapTitle">Google Maps लोकेशन</h4>
+                    <p class="text-slate-400 text-sm mt-2" data-i18n="mapDesc">कात्रज, पुणे परिसरातील सोयीस्कर लोकेशन.</p>
+                    <a href="https://maps.google.com/?q=Katraj+Pune+Shobha+Super+Market" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span data-i18n="mapBtn">Google Maps वर पहा</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-xs sm:text-sm border-t border-slate-800 px-4">
+        <p data-i18n="footerCopy">© 2026 शोभा सुपर मार्केट (Shobha Super Market). सर्व हक्क राखीव.</p>
+        <p class="mt-1 text-slate-500" data-i18n="footerNote">टीप: ही एक डेमो वेबसाइट आहे. फोन नंबर व पत्ता नमुन्यासाठी वापरले आहेत.</p>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Cart Bar -->
+    <div id="mobile-cart-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+        <div>
+            <p class="text-[11px] font-semibold text-slate-500" data-i18n="mobileTotalLabel">एकूण यादी</p>
+            <p class="text-base font-extrabold text-brand-green">
+                <span id="mobile-cart-count">0</span> <span data-i18n="itemsText">वस्तू</span> • ₹<span id="mobile-cart-total">0</span>
+            </p>
+        </div>
+        <button onclick="toggleCart()" class="bg-brand-orange hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm flex items-center gap-1.5">
+            <span data-i18n="viewListBtn">यादी पहा</span> →
+        </button>
+    </div>
+
+    <!-- Floating Bottom-Right Official WhatsApp Button -->
+    <button onclick="openQuickWhatsApp()" id="wa-float" class="wa-float-btn fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 bg-brand-wa hover:bg-[#20bd5a] text-white rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-110" title="WhatsApp वर ऑर्डर करा" aria-label="WhatsApp">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16.004 2.667c-7.363 0-13.337 5.974-13.337 13.337 0 2.352.615 4.648 1.784 6.672L2.667 29.333l6.824-1.789a13.285 13.285 0 0 0 6.513 1.695h.006c7.362 0 13.336-5.974 13.336-13.336 0-3.563-1.388-6.912-3.908-9.432A13.249 13.249 0 0 0 16.004 2.667zm0 24.331h-.005a11.08 11.08 0 0 1-5.647-1.546l-.405-.24-4.05 1.062 1.081-3.948-.264-.419a11.053 11.053 0 0 1-1.698-5.903c0-6.115 4.974-11.09 11.092-11.09 2.961 0 5.745 1.154 7.838 3.249a11.016 11.016 0 0 1 3.245 7.844c0 6.116-4.975 11.091-11.087 11.091zm6.082-8.308c-.333-.167-1.971-.973-2.277-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.056 1.306-.194.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.854-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.649-.546-.561-.75-.572-.194-.01-.417-.012-.639-.012s-.583.083-.889.417c-.306.333-1.167 1.139-1.167 2.778s1.195 3.222 1.361 3.445c.167.222 2.352 3.591 5.698 5.036.796.344 1.418.549 1.902.703.799.254 1.526.218 2.101.132.641-.096 1.971-.806 2.249-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.638-.389z"/>
+        </svg>
+    </button>
+
+    <!-- Slide-out Cart / Shopping List Drawer -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-brand-dark text-white flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-lg" data-i18n="drawerTitle">तुमची खरेदी यादी</h3>
+                <p class="text-xs text-green-200" data-i18n="drawerSub">WhatsApp वर ऑर्डर पाठवण्यासाठी यादी</p>
+            </div>
+            <button onclick="toggleCart()" class="p-2 hover:bg-white/10 rounded-lg transition" aria-label="Close">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Items -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+            <div class="flex justify-between items-center text-lg font-extrabold text-slate-900">
+                <span data-i18n="totalLabel">अंदाजित एकूण:</span>
+                <span id="drawer-total" class="text-brand-green">₹0</span>
+            </div>
+            <button onclick="sendCartOnWhatsApp()" class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-wa hover:bg-[#20bd5a] text-white font-extrabold py-3.5 rounded-xl shadow-md transition">
+                <!-- Official WhatsApp Inline SVG -->
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16.004 2.667c-7.363 0-13.337 5.974-13.337 13.337 0 2.352.615 4.648 1.784 6.672L2.667 29.333l6.824-1.789a13.285 13.285 0 0 0 6.513 1.695h.006c7.362 0 13.336-5.974 13.336-13.336 0-3.563-1.388-6.912-3.908-9.432A13.249 13.249 0 0 0 16.004 2.667zm0 24.331h-.005a11.08 11.08 0 0 1-5.647-1.546l-.405-.24-4.05 1.062 1.081-3.948-.264-.419a11.053 11.053 0 0 1-1.698-5.903c0-6.115 4.974-11.09 11.092-11.09 2.961 0 5.745 1.154 7.838 3.249a11.016 11.016 0 0 1 3.245 7.844c0 6.116-4.975 11.091-11.087 11.091zm6.082-8.308c-.333-.167-1.971-.973-2.277-1.084-.305-.111-.528-.167-.75.167-.222.333-.861 1.084-1.056 1.306-.194.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.854-2.309-.194-.333-.021-.513.146-.679.15-.149.333-.389.5-.583.167-.194.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.649-.546-.561-.75-.572-.194-.01-.417-.012-.639-.012s-.583.083-.889.417c-.306.333-1.167 1.139-1.167 2.778s1.195 3.222 1.361 3.445c.167.222 2.352 3.591 5.698 5.036.796.344 1.418.549 1.902.703.799.254 1.526.218 2.101.132.641-.096 1.971-.806 2.249-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.638-.389z"/>
+                </svg>
+                <span data-i18n="sendWaBtn">WhatsApp वर ऑर्डर पाठवा</span>
+            </button>
+            <button onclick="clearCart()" class="w-full text-xs font-semibold text-slate-500 hover:text-red-600 py-1" data-i18n="clearBtn">यादी रिकामी करा</button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <script>
+        // Dummy Phone Number (Replace with real store number)
+        const WHATSAPP_NUMBER = "919876543210";
+
+        // Full 3-Language Translations Dictionary
+        const i18n = {
+            mr: {
+                topBar: "✨ ताजा किराणा आणि दैनंदिन गरजेच्या वस्तूंवर खास बचत! • ऑर्डरसाठी खालील WhatsApp बटणावर क्लिक करा ✨",
+                storeName: "शोभा सुपर मार्केट",
+                storeSub: "किराणा व जनरल स्टोअर",
+                listBtn: "माझी यादी",
+                heroBadge: "विश्वासार्ह किराणा व जनरल स्टोअर • पुणे",
+                heroTitle: "ताजा किराणा आणि दैनंदिन गरजेच्या वस्तू एकाच छताखाली",
+                heroSubtitle: "उत्तम दर्जाचे धान्य, डाळी, तेल, मसाले, दूध व घरगुती वस्तू योग्य दरात उपलब्ध. खालील वस्तू यादीत जोडा आणि एका क्लिकवर WhatsApp वर ऑर्डर पाठवा!",
+                heroShopBtn: "वस्तू पहा व यादी बनवा",
+                heroWaBtn: "WhatsApp वर ऑर्डर करा",
+                feat1: "१००% खात्रीशीर दर्जा",
+                feat2: "योग्य व पारदर्शक दर",
+                feat3: "दररोज स. ७ ते रा. १०",
+                feat4: "जवळपास घरपोच सेवा",
+                catalogTitle: "आमची उत्पादने व दर",
+                catalogSubtitle: "वस्तू यादीत जोडण्यासाठी '+ जोडा' वर क्लिक करा.",
+                addBtn: "+ जोडा",
+                infoTag: "आमचा पत्ता व संपर्क",
+                infoTitle: "शोभा सुपर मार्केटला भेट द्या",
+                addrLabel: "पत्ता",
+                addrValue: "शोभा सुपर मार्केट, कात्रज, पुणे, महाराष्ट्र ४११०४६ (डेमो पत्ता)",
+                timeLabel: "दुकानाची वेळ",
+                timeValue: "सोमवार ते रविवार: सकाळी ७:०० ते रात्री १०:००",
+                phoneLabel: "फोन व WhatsApp (तात्पुरता डेमो नंबर)",
+                mapTitle: "Google Maps लोकेशन",
+                mapDesc: "कात्रज, पुणे परिसरातील सोयीस्कर लोकेशन.",
+                mapBtn: "Google Maps वर पहा",
+                footerCopy: "© 2026 शोभा सुपर मार्केट (Shobha Super Market). सर्व हक्क राखीव.",
+                footerNote: "टीप: ही एक डेमो वेबसाइट आहे. फोन नंबर व पत्ता नमुन्यासाठी वापरले आहेत.",
+                mobileTotalLabel: "एकूण यादी",
+                itemsText: "वस्तू",
+                viewListBtn: "यादी पहा",
+                drawerTitle: "तुमची खरेदी यादी",
+                drawerSub: "WhatsApp वर ऑर्डर पाठवण्यासाठी यादी",
+                totalLabel: "अंदाजित एकूण:",
+                sendWaBtn: "WhatsApp वर ऑर्डर पाठवा",
+                clearBtn: "यादी रिकामी करा",
+                emptyCart: "तुमची यादी सध्या रिकामी आहे.",
+                emptyCartSub: "खरेदीसाठी वस्तूंवर '+ जोडा' बटण दाबा.",
+                toastAdded: "यादीत जोडले!",
+                toastEmpty: "कृपया आधी यादीत काही वस्तू जोडा!",
+                waTooltip: "WhatsApp वर ऑर्डर करा",
+                waQuickMsg: "नमस्कार शोभा सुपर मार्केट! मला किराणा ऑर्डर करायचा आहे.",
+                waOrderHeader: "नमस्कार शोभा सुपर मार्केट! माझी खरेदी यादी खालीलप्रमाणे आहे:",
+                waOrderTotal: "अंदाजित एकूण रक्कम:",
+                waOrderFooter: "(ही एक डेमो ऑर्डर आहे)",
+                categories: {
+                    all: "सर्व",
+                    grains: "धान्य व डाळी",
+                    oils: "तेल व मसाले",
+                    dairy: "दूध व पेये",
+                    care: "स्वच्छता व केअर"
+                }
+            },
+            hi: {
+                topBar: "✨ ताज़ा किराना और रोज़मर्रा के सामान पर खास बचत! • ऑर्डर के लिए नीचे WhatsApp बटन दबाएँ ✨",
+                storeName: "शोभा सुपर मार्केट",
+                storeSub: "किराना एवं जनरल स्टोर",
+                listBtn: "मेरी लिस्ट",
+                heroBadge: "विश्वसनीय किराना एवं जनरल स्टोर • पुणे",
+                heroTitle: "ताज़ा किराना और रोज़मर्रा की ज़रूरत का सामान एक ही छत के नीचे",
+                heroSubtitle: "उत्तम गुणवत्ता के अनाज, दालें, तेल, मसाले, दूध और घरेलू सामान सही दाम पर उपलब्ध। लिस्ट में सामान जोड़ें और एक क्लिक में WhatsApp पर ऑर्डर भेजें!",
+                heroShopBtn: "सामान देखें व लिस्ट बनाएँ",
+                heroWaBtn: "WhatsApp पर ऑर्डर करें",
+                feat1: "१००% पक्की गुणवत्ता",
+                feat2: "सही और पारदर्शी दाम",
+                feat3: "रोज़ सुबह ७ से रात १०",
+                feat4: "नज़दीकी होम डिलीवरी",
+                catalogTitle: "हमारे उत्पाद और दाम",
+                catalogSubtitle: "सामान लिस्ट में जोड़ने के लिए '+ जोड़ें' पर क्लिक करें।",
+                addBtn: "+ जोड़ें",
+                infoTag: "हमारा पता व संपर्क",
+                infoTitle: "शोभा सुपर मार्केट पर पधारें",
+                addrLabel: "पता",
+                addrValue: "शोभा सुपर मार्केट, कात्रज, पुणे, महाराष्ट्र ४११०४६ (डेमो पता)",
+                timeLabel: "दुकान का समय",
+                timeValue: "सोमवार से रविवार: सुबह ७:०० से रात १०:००",
+                phoneLabel: "फ़ोन व WhatsApp (अस्थायी डेमो नंबर)",
+                mapTitle: "Google Maps लोकेशन",
+                mapDesc: "कात्रज, पुणे क्षेत्र में सुविधाजनक लोकेशन।",
+                mapBtn: "Google Maps पर देखें",
+                footerCopy: "© 2026 शोभा सुपर मार्केट (Shobha Super Market). सर्वाधिकार सुरक्षित।",
+                footerNote: "नोट: यह एक डेमो वेबसाइट है। फ़ोन नंबर और पता नमूने के लिए हैं।",
+                mobileTotalLabel: "कुल लिस्ट",
+                itemsText: "आइटम",
+                viewListBtn: "लिस्ट देखें",
+                drawerTitle: "आपकी खरीदारी लिस्ट",
+                drawerSub: "WhatsApp पर ऑर्डर भेजने के लिए लिस्ट",
+                totalLabel: "अनुमानित कुल:",
+                sendWaBtn: "WhatsApp पर ऑर्डर भेजें",
+                clearBtn: "लिस्ट खाली करें",
+                emptyCart: "आपकी लिस्ट अभी खाली है।",
+                emptyCartSub: "खरीदारी के लिए '+ जोड़ें' बटन दबाएँ।",
+                toastAdded: "लिस्ट में जोड़ा गया!",
+                toastEmpty: "कृपया पहले लिस्ट में कुछ सामान जोड़ें!",
+                waTooltip: "WhatsApp पर ऑर्डर करें",
+                waQuickMsg: "नमस्ते शोभा सुपर मार्केट! मुझे किराना ऑर्डर करना है।",
+                waOrderHeader: "नमस्ते शोभा सुपर मार्केट! मेरी खरीदारी लिस्ट इस प्रकार है:",
+                waOrderTotal: "अनुमानित कुल राशि:",
+                waOrderFooter: "(यह एक डेमो ऑर्डर है)",
+                categories: {
+                    all: "सभी",
+                    grains: "अनाज व दालें",
+                    oils: "तेल व मसाले",
+                    dairy: "दूध व पेय",
+                    care: "सफ़ाई व केयर"
+                }
+            },
+            en: {
+                topBar: "✨ Fresh groceries & daily essentials at best prices! • Click WhatsApp below to order ✨",
+                storeName: "Shobha Super Market",
+                storeSub: "Grocery & General Store",
+                listBtn: "My List",
+                heroBadge: "Trusted Grocery & General Store • Pune",
+                heroTitle: "Fresh Groceries & Daily Essentials Under One Roof",
+                heroSubtitle: "Best quality grains, pulses, oils, spices, dairy & household care at fair prices. Add items to your list and send directly on WhatsApp in one click!",
+                heroShopBtn: "Browse & Build List",
+                heroWaBtn: "Order on WhatsApp",
+                feat1: "100% Quality Assured",
+                feat2: "Fair & Transparent Prices",
+                feat3: "Open Daily 7 AM – 10 PM",
+                feat4: "Nearby Home Delivery",
+                catalogTitle: "Products & Prices",
+                catalogSubtitle: "Tap '+ Add' to build your shopping list.",
+                addBtn: "+ Add",
+                infoTag: "Address & Contact",
+                infoTitle: "Visit Shobha Super Market",
+                addrLabel: "Address",
+                addrValue: "Shobha Super Market, Katraj, Pune, Maharashtra 411046 (Demo Address)",
+                timeLabel: "Store Timings",
+                timeValue: "Monday to Sunday: 7:00 AM to 10:00 PM",
+                phoneLabel: "Phone & WhatsApp (Temp Demo Number)",
+                mapTitle: "Google Maps Location",
+                mapDesc: "Conveniently located in Katraj, Pune.",
+                mapBtn: "Open in Google Maps",
+                footerCopy: "© 2026 Shobha Super Market. All rights reserved.",
+                footerNote: "Note: This is a demo website. Phone number and address are placeholders.",
+                mobileTotalLabel: "Total List",
+                itemsText: "items",
+                viewListBtn: "View List",
+                drawerTitle: "Your Shopping List",
+                drawerSub: "Ready to send on WhatsApp",
+                totalLabel: "Estimated Total:",
+                sendWaBtn: "Send Order on WhatsApp",
+                clearBtn: "Clear List",
+                emptyCart: "Your list is currently empty.",
+                emptyCartSub: "Tap '+ Add' on items to start shopping.",
+                toastAdded: "added to list!",
+                toastEmpty: "Please add items to your list first!",
+                waTooltip: "Order on WhatsApp",
+                waQuickMsg: "Hello Shobha Super Market! I would like to place a grocery order.",
+                waOrderHeader: "Hello Shobha Super Market! Here is my shopping list:",
+                waOrderTotal: "Estimated Total:",
+                waOrderFooter: "(This is a demo order)",
+                categories: {
+                    all: "All",
+                    grains: "Grains & Pulses",
+                    oils: "Oils & Spices",
+                    dairy: "Dairy & Beverages",
+                    care: "Personal & Home Care"
+                }
+            }
+        };
+
+        // Product Catalog Data (Multilingual)
+        const products = [
+            { id: 1, cat: "grains", icon: "🍚", price: 110, unit: "1 kg", mr: "बासमती तांदूळ", hi: "बासमती चावल", en: "Basmati Rice" },
+            { id: 2, cat: "grains", icon: "🥣", price: 145, unit: "1 kg", mr: "तूर डाळ", hi: "तुअर दाल", en: "Toor Dal" },
+            { id: 3, cat: "grains", icon: "🌾", price: 48, unit: "1 kg", mr: "गहू पीठ (आटा)", hi: "गेहूँ का आटा", en: "Whole Wheat Atta" },
+            { id: 4, cat: "grains", icon: "🍚", price: 42, unit: "1 kg", mr: "साखर", hi: "चीनी (शक्कर)", en: "Sugar" },
+            { id: 5, cat: "oils", icon: "🫙", price: 135, unit: "1 L", mr: "सूर्यफूल तेल", hi: "सूरजमुखी तेल", en: "Sunflower Oil" },
+            { id: 6, cat: "oils", icon: "🌶️", price: 65, unit: "200 g", mr: "लाल तिखट मसाला", hi: "लाल मिर्च पाउडर", en: "Red Chilli Powder" },
+            { id: 7, cat: "dairy", icon: "🥛", price: 56, unit: "1 L", mr: "ताजे गाईचे दूध", hi: "ताज़ा गाय का दूध", en: "Fresh Cow Milk" },
+            { id: 8, cat: "dairy", icon: "☕", price: 115, unit: "250 g", mr: "चहा पावडर", hi: "चाय पत्ती", en: "Premium Tea Powder" },
+            { id: 9, cat: "dairy", icon: "🍪", price: 50, unit: "Pack", mr: "बिस्किट कॉम्बो पॅक", hi: "बिस्कुट कॉम्बो पैक", en: "Biscuits Combo Pack" },
+            { id: 10, cat: "care", icon: "🧼", price: 95, unit: "1 kg", mr: "डिटर्जंट पावडर", hi: "डिटर्जेंट पाउडर", en: "Detergent Powder" },
+            { id: 11, cat: "care", icon: "🧴", price: 120, unit: "250 ml", mr: "डिशवॉश जेल", hi: "डिशवॉश जेल", en: "Dishwash Gel" },
+            { id: 12, cat: "care", icon: "🪥", price: 60, unit: "100 g", mr: "टूथपेस्ट", hi: "टूथपेस्ट", en: "Toothpaste" }
+        ];
+
+        let currentLang = 'mr';
+        let activeCategory = 'all';
+        let cart = [];
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('mr');
+        });
+
+        // Switch Language Dynamically
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const t = i18n[lang];
+
+            // Update language switcher button styles
+            ['mr', 'hi', 'en'].forEach(code => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (code === lang) {
+                    btn.className = "px-2.5 sm:px-3 py-1.5 rounded-full transition bg-brand-green text-white shadow-sm";
+                } else {
+                    btn.className = "px-2.5 sm:px-3 py-1.5 rounded-full transition text-slate-600 hover:text-brand-dark";
+                }
+            });
+
+            // Translate all [data-i18n] elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            // Update floating WhatsApp tooltip
+            document.getElementById('wa-float').title = t.waTooltip;
+
+            // Re-render dynamic sections
+            renderCategoryTabs();
+            renderProducts();
+            updateCartUI();
+        }
+
+        // Render Category Tabs
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            const cats = i18n[currentLang].categories;
+            container.innerHTML = Object.keys(cats).map(key => {
+                const active = key === activeCategory;
+                return `
+                    <button onclick="selectCategory('${key}')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition border ${
+                        active
+                            ? 'bg-brand-green text-white border-brand-green shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-brand-green'
+                    }">
+                        ${cats[key]}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const t = i18n[currentLang];
+            const filtered = activeCategory === 'all'
+                ? products
+                : products.filter(p => p.cat === activeCategory);
+
+            grid.innerHTML = filtered.map(p => {
+                const inCart = cart.find(item => item.id === p.id);
+                const qty = inCart ? inCart.qty : 0;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-2xl">
+                                    ${p.icon}
+                                </div>
+                                <span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">${p.unit}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base leading-snug">${p[currentLang]}</h4>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-lg font-extrabold text-brand-green">₹${p.price}</span>
+                            ${
+                                qty === 0
+                                    ? `<button onclick="changeQty(${p.id}, 1)" class="bg-brand-orange hover:bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">${t.addBtn}</button>`
+                                    : `<div class="flex items-center gap-1.5 bg-brand-light border border-green-300 rounded-xl p-1">
+                                           <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-white text-brand-dark font-bold flex items-center justify-center shadow-xs">-</button>
+                                           <span class="text-xs font-extrabold text-brand-dark w-5 text-center">${qty}</span>
+                                           <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-brand-green text-white font-bold flex items-center justify-center shadow-xs">+</button>
+                                       </div>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Quantity in Cart
+        function changeQty(id, delta) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += delta;
+                if (existing.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            } else if (delta > 0) {
+                cart.push({ id, qty: 1 });
+                showToast(`${product[currentLang]} ${i18n[currentLang].toastAdded}`);
+            }
+            renderProducts();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            renderProducts();
+            updateCartUI();
+        }
+
+        // Update Cart Counts & Drawer
+        function updateCartUI() {
+            const t = i18n[currentLang];
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => {
+                const p = products.find(prod => prod.id === i.id);
+                return sum + (p.price * i.qty);
+            }, 0);
+
+            document.getElementById('header-cart-count').textContent = totalQty;
+            document.getElementById('mobile-cart-count').textContent = totalQty;
+            document.getElementById('mobile-cart-total').textContent = totalPrice;
+            document.getElementById('drawer-total').textContent = `₹${totalPrice}`;
+
+            const itemsEl = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <div class="text-5xl mb-3">🛒</div>
+                        <p class="font-bold text-slate-600">${t.emptyCart}</p>
+                        <p class="text-xs mt-1">${t.emptyCartSub}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                return `
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${p.icon}</span>
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">${p[currentLang]}</p>
+                                <p class="text-xs text-brand-green font-semibold">₹${p.price} × ${item.qty} = ₹${p.price * item.qty}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1">
+                            <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 font-bold text-slate-700 hover:bg-slate-100 rounded">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 font-bold text-brand-green hover:bg-green-50 rounded">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle Drawer
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isHidden = drawer.classList.contains('translate-x-full');
+            if (isHidden) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Quick WhatsApp Order Button
+        function openQuickWhatsApp() {
+            const msg = i18n[currentLang].waQuickMsg;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Send Formatted Shopping List on WhatsApp (in Selected Language)
+        function sendCartOnWhatsApp() {
+            const t = i18n[currentLang];
+            if (cart.length === 0) {
+                showToast(t.toastEmpty);
+                return;
+            }
+            let msg = `${t.waOrderHeader}\n\n`;
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const p = products.find(prod => prod.id === item.id);
+                const sub = p.price * item.qty;
+                total += sub;
+                msg += `${idx + 1}. ${p[currentLang]} (${p.unit}) × ${item.qty} = ₹${sub}\n`;
+            });
+            msg += `\n${t.waOrderTotal} ₹${total}\n${t.waOrderFooter}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(text) {
+            const el = document.getElementById('toast');
+            el.textContent = text;
+            el.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+        }
+    </script>
+</body>
+</html>
